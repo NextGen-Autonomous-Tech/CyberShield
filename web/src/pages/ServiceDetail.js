@@ -53,7 +53,10 @@ const ServiceDetail = () => {
               {/* Deliverables */}
               <section className="service-section">
                 <h2>Deliverables</h2>
-                <p>When you engage with CyberShield for {service.title.toLowerCase()}, you'll receive:</p>
+                <p>
+                  When you engage with CyberShield for {service.title.toLowerCase()}, you'll
+                  receive:
+                </p>
                 <ul className="deliverables-list">
                   {service.deliverables.map((deliverable, index) => (
                     <li key={index}>{deliverable}</li>
@@ -87,7 +90,9 @@ const ServiceDetail = () => {
             <div className="service-sidebar">
               <div className="sidebar-card">
                 <h3>Ready to Get Started?</h3>
-                <p>Schedule a consultation to discuss how this service can help your organization.</p>
+                <p>
+                  Schedule a consultation to discuss how this service can help your organization.
+                </p>
                 <div className="sidebar-cta">
                   <Link to="/pricing" className="btn btn-primary btn-block">
                     View Pricing
@@ -104,11 +109,9 @@ const ServiceDetail = () => {
                   {services
                     .filter(s => s.id !== service.id)
                     .slice(0, 3)
-                    .map((relatedService) => (
+                    .map(relatedService => (
                       <li key={relatedService.id}>
-                        <Link to={`/services/${relatedService.id}`}>
-                          {relatedService.title}
-                        </Link>
+                        <Link to={`/services/${relatedService.id}`}>{relatedService.title}</Link>
                       </li>
                     ))}
                 </ul>
@@ -137,4 +140,3 @@ const ServiceDetail = () => {
 };
 
 export default ServiceDetail;
-

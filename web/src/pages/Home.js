@@ -15,9 +15,8 @@ const Home = () => {
               <span className="hero-subtitle"> for African and Global Markets</span>
             </h1>
             <p className="hero-description">
-              Protect your business with expert cybersecurity solutions. 
-              From security assessments to managed security services, 
-              we help organizations build robust security postures.
+              Protect your business with expert cybersecurity solutions. From security assessments
+              to managed security services, we help organizations build robust security postures.
             </p>
             <div className="hero-cta">
               <Link to="/pricing" className="btn btn-primary btn-large">
@@ -39,7 +38,7 @@ const Home = () => {
             <p>Comprehensive cybersecurity solutions tailored to your needs</p>
           </div>
           <div className="services-grid">
-            {services.map((service) => (
+            {services.map(service => (
               <div key={service.id} className="service-card">
                 <h3>{service.title}</h3>
                 <p>{service.shortDescription}</p>
@@ -106,4 +105,3 @@ const Home = () => {
 };
 
 export default Home;
-

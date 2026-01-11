@@ -17,12 +17,12 @@ export const pricingData = {
           'Security awareness training',
           'Monthly security reports',
           'Email support',
-          'Compliance checklist review'
+          'Compliance checklist review',
         ],
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
+          secondary: 'Book Consultation',
+        },
       },
       {
         name: 'Professional',
@@ -40,13 +40,13 @@ export const pricingData = {
           'Weekly security reports',
           'Priority email & phone support',
           'Incident response planning',
-          'Compliance framework guidance (ISO 27001, NIST)'
+          'Compliance framework guidance (ISO 27001, NIST)',
         ],
         popular: true,
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
+          secondary: 'Book Consultation',
+        },
       },
       {
         name: 'Enterprise',
@@ -66,14 +66,14 @@ export const pricingData = {
           'Daily security reports & dashboards',
           'Compliance certification support',
           'Custom SLA guarantees',
-          'On-site security workshops'
+          'On-site security workshops',
         ],
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
-      }
-    ]
+          secondary: 'Book Consultation',
+        },
+      },
+    ],
   },
   international: {
     currency: 'USD',
@@ -92,12 +92,12 @@ export const pricingData = {
           'Security awareness training',
           'Monthly security reports',
           'Email support',
-          'Compliance checklist review'
+          'Compliance checklist review',
         ],
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
+          secondary: 'Book Consultation',
+        },
       },
       {
         name: 'Professional',
@@ -115,13 +115,13 @@ export const pricingData = {
           'Weekly security reports',
           'Priority email & phone support',
           'Incident response planning',
-          'Compliance framework guidance (ISO 27001, NIST, GDPR)'
+          'Compliance framework guidance (ISO 27001, NIST, GDPR)',
         ],
         popular: true,
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
+          secondary: 'Book Consultation',
+        },
       },
       {
         name: 'Enterprise',
@@ -141,14 +141,13 @@ export const pricingData = {
           'Daily security reports & dashboards',
           'Multi-region compliance support (GDPR, CCPA, etc.)',
           'Custom SLA guarantees',
-          'On-site security workshops'
+          'On-site security workshops',
         ],
         cta: {
           primary: 'Request Proposal',
-          secondary: 'Book Consultation'
-        }
-      }
-    ]
-  }
+          secondary: 'Book Consultation',
+        },
+      },
+    ],
+  },
 };
-

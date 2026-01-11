@@ -12,10 +12,10 @@ const Header = () => {
     { path: '/pricing', label: 'Pricing' },
     { path: '/resources', label: 'Resources' },
     { path: '/contracts', label: 'Contracts & SLAs' },
-    { path: '/onboarding', label: 'Onboarding' }
+    { path: '/onboarding', label: 'Onboarding' },
   ];
 
-  const isActive = (path) => {
+  const isActive = path => {
     if (path === '/') {
       return location.pathname === '/';
     }
@@ -38,7 +38,7 @@ const Header = () => {
             <span className="logo-icon">🛡️</span>
             <span className="logo-text">CyberShield</span>
           </Link>
-          
+
           <button
             className="mobile-menu-toggle"
             onClick={toggleMenu}
@@ -60,7 +60,7 @@ const Header = () => {
             aria-label="Main navigation"
           >
             <ul className="nav-list">
-              {navigation.map((item) => (
+              {navigation.map(item => (
                 <li key={item.path}>
                   <Link
                     to={item.path}
@@ -72,11 +72,7 @@ const Header = () => {
                 </li>
               ))}
             </ul>
-            <Link
-              to="/pricing"
-              className="btn btn-primary nav-cta"
-              onClick={closeMenu}
-            >
+            <Link to="/pricing" className="btn btn-primary nav-cta" onClick={closeMenu}>
               Get Started
             </Link>
           </nav>
@@ -87,4 +83,3 @@ const Header = () => {
 };
 
 export default Header;
-

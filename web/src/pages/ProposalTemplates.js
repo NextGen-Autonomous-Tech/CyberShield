@@ -6,14 +6,12 @@ import './ProposalTemplates.css';
 const ProposalTemplates = () => {
   const [expandedTemplate, setExpandedTemplate] = useState(null);
 
-  const toggleExpand = (templateId) => {
+  const toggleExpand = templateId => {
     setExpandedTemplate(expandedTemplate === templateId ? null : templateId);
   };
 
-  const handleDownload = (template) => {
+  const handleDownload = template => {
     // In a real implementation, this would download the actual file
-    console.log(`Downloading ${template.fileName}`);
-    // For now, we'll just show a message or could navigate to a download URL
     alert(`In production, this would download: ${template.fileName}`);
   };
 
@@ -23,7 +21,9 @@ const ProposalTemplates = () => {
         <div className="container">
           <div className="templates-hero-content">
             <h1>Client Resources</h1>
-            <p>Download CyberShield proposal templates to streamline your security engagement process</p>
+            <p>
+              Download CyberShield proposal templates to streamline your security engagement process
+            </p>
           </div>
         </div>
       </section>
@@ -33,14 +33,14 @@ const ProposalTemplates = () => {
           <div className="templates-intro">
             <h2>Proposal Templates</h2>
             <p>
-              Our proposal templates provide a structured format for security engagements. 
-              Each template includes a comprehensive scope of work, deliverables, and engagement terms 
+              Our proposal templates provide a structured format for security engagements. Each
+              template includes a comprehensive scope of work, deliverables, and engagement terms
               tailored to specific service categories.
             </p>
           </div>
 
           <div className="templates-grid">
-            {proposalTemplates.map((template) => (
+            {proposalTemplates.map(template => (
               <div key={template.id} className="template-card">
                 <div className="template-card-header">
                   <div className="template-category">{template.category}</div>
@@ -103,7 +103,7 @@ const ProposalTemplates = () => {
           <div className="templates-cta-content">
             <h2>Need Custom Proposal Assistance?</h2>
             <p>
-              Our team can help customize these templates to match your specific requirements. 
+              Our team can help customize these templates to match your specific requirements.
               Contact us to discuss your needs and get a tailored proposal.
             </p>
             <div className="templates-cta-buttons">
@@ -122,4 +122,3 @@ const ProposalTemplates = () => {
 };
 
 export default ProposalTemplates;
-

@@ -6,19 +6,17 @@ import './ContractsSLAs.css';
 const ContractsSLAs = () => {
   const [expandedSection, setExpandedSection] = useState(null);
 
-  const toggleExpand = (sectionId) => {
+  const toggleExpand = sectionId => {
     setExpandedSection(expandedSection === sectionId ? null : sectionId);
   };
 
   const handleDownload = (type, fileName) => {
     // In a real implementation, this would download the actual file
-    console.log(`Downloading ${type}: ${fileName}`);
     alert(`In production, this would download: ${fileName}`);
   };
 
   const handlePreview = (type, fileName) => {
     // In a real implementation, this would open a preview modal or new tab
-    console.log(`Previewing ${type}: ${fileName}`);
     alert(`In production, this would preview: ${fileName}`);
   };
 
@@ -76,9 +74,7 @@ const ContractsSLAs = () => {
                   aria-expanded={expandedSection === 'msa'}
                 >
                   {expandedSection === 'msa' ? 'Hide' : 'Show'} Details
-                  <span className="toggle-icon">
-                    {expandedSection === 'msa' ? '▲' : '▼'}
-                  </span>
+                  <span className="toggle-icon">{expandedSection === 'msa' ? '▲' : '▼'}</span>
                 </button>
               </div>
 
@@ -131,8 +127,12 @@ const ContractsSLAs = () => {
                           </span>
                         </div>
                         <div>{rt.description}</div>
-                        <div><strong>{rt.initialResponse}</strong></div>
-                        <div><strong>{rt.resolutionTarget}</strong></div>
+                        <div>
+                          <strong>{rt.initialResponse}</strong>
+                        </div>
+                        <div>
+                          <strong>{rt.resolutionTarget}</strong>
+                        </div>
                         <div>{rt.availability}</div>
                       </div>
                     ))}
@@ -181,9 +181,7 @@ const ContractsSLAs = () => {
                   aria-expanded={expandedSection === 'sla'}
                 >
                   {expandedSection === 'sla' ? 'Hide' : 'Show'} Additional Details
-                  <span className="toggle-icon">
-                    {expandedSection === 'sla' ? '▲' : '▼'}
-                  </span>
+                  <span className="toggle-icon">{expandedSection === 'sla' ? '▲' : '▼'}</span>
                 </button>
               </div>
 
@@ -214,8 +212,8 @@ const ContractsSLAs = () => {
           <div className="contracts-cta-content">
             <h2>Have Questions About Our Agreements?</h2>
             <p>
-              Our team is available to discuss any questions or concerns about our contracts and SLAs. 
-              Contact us to learn more or request custom terms.
+              Our team is available to discuss any questions or concerns about our contracts and
+              SLAs. Contact us to learn more or request custom terms.
             </p>
             <div className="contracts-cta-buttons">
               <Link to="/onboarding" className="btn btn-primary btn-large">
@@ -233,4 +231,3 @@ const ContractsSLAs = () => {
 };
 
 export default ContractsSLAs;
-
