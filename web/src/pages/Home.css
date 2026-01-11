@@ -99,12 +99,6 @@
   transform: translateY(-4px);
 }
 
-.service-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-md);
-  display: block;
-}
-
 .service-card h3 {
   color: var(--color-text);
   margin-bottom: var(--spacing-md);

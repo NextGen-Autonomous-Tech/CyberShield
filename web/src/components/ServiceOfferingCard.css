@@ -24,24 +24,6 @@
   margin-bottom: var(--spacing-md);
 }
 
-.service-offering-icon {
-  font-size: 2rem;
-  line-height: 1;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-light-gray);
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-base);
-}
-
-.service-offering-card:hover .service-offering-icon {
-  background-color: rgba(91, 155, 213, 0.1);
-}
-
 .service-offering-title {
   color: var(--color-text);
   font-size: var(--font-size-xl);
@@ -123,10 +105,6 @@
   .service-offering-header {
     flex-direction: column;
     gap: var(--spacing-sm);
-  }
-
-  .service-offering-icon {
-    align-self: flex-start;
   }
 
   .service-offering-actions {
