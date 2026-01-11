@@ -12,13 +12,11 @@ const ContractsSLAs = () => {
 
   const handleDownload = (type, fileName) => {
     // In a real implementation, this would download the actual file
-    console.log(`Downloading ${type}: ${fileName}`);
     alert(`In production, this would download: ${fileName}`);
   };
 
   const handlePreview = (type, fileName) => {
     // In a real implementation, this would open a preview modal or new tab
-    console.log(`Previewing ${type}: ${fileName}`);
     alert(`In production, this would preview: ${fileName}`);
   };
 

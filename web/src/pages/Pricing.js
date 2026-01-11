@@ -8,16 +8,14 @@ const Pricing = () => {
   const currentPricing = pricingData[pricingRegion];
   const currency = currentPricing.currency;
 
-  const handleRequestProposal = tierName => {
+  const handleRequestProposal = () => {
     // In a real implementation, this would navigate to a form or contact page
-    console.log(`Request proposal for ${tierName} - ${pricingRegion} pricing`);
-    // Could also use: window.location.href = `/contact?tier=${tierName}&region=${pricingRegion}`;
+    // Could use: window.location.href = `/contact?tier=${tierName}&region=${pricingRegion}`;
   };
 
-  const handleBookConsultation = tierName => {
+  const handleBookConsultation = () => {
     // In a real implementation, this would navigate to a booking page
-    console.log(`Book consultation for ${tierName} - ${pricingRegion} pricing`);
-    // Could also use: window.location.href = `/book?tier=${tierName}&region=${pricingRegion}`;
+    // Could use: window.location.href = `/book?tier=${tierName}&region=${pricingRegion}`;
   };
 
   return (
@@ -52,7 +50,7 @@ const Pricing = () => {
       <section className="pricing-tiers">
         <div className="container">
           <div className="pricing-grid">
-            {currentPricing.tiers.map((tier, index) => (
+            {currentPricing.tiers.map(tier => (
               <div key={tier.name} className={`pricing-card ${tier.popular ? 'popular' : ''}`}>
                 {tier.popular && (
                   <div className="popular-badge" aria-label="Most Popular">

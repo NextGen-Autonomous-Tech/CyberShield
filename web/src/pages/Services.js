@@ -5,13 +5,12 @@ import { serviceOfferings } from '../data/serviceOfferings';
 import './Services.css';
 
 const Services = () => {
-  const handleLearnMore = offering => {
+  const handleLearnMore = () => {
     // Future: Navigate to detailed service page
     // navigate(`/services/${offering.id}`)
-    console.log('Learn more about:', offering.title);
   };
 
-  const handleContact = offering => {
+  const handleContact = () => {
     // Navigate to pricing/contact with service context
     window.location.href = '/pricing';
   };

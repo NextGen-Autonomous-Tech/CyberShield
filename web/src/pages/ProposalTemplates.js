@@ -12,8 +12,6 @@ const ProposalTemplates = () => {
 
   const handleDownload = template => {
     // In a real implementation, this would download the actual file
-    console.log(`Downloading ${template.fileName}`);
-    // For now, we'll just show a message or could navigate to a download URL
     alert(`In production, this would download: ${template.fileName}`);
   };
 

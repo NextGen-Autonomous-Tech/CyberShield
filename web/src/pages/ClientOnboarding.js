@@ -22,7 +22,6 @@ const ClientOnboarding = () => {
 
   const handleDownloadPDF = () => {
     // In a real implementation, this would download the onboarding PDF
-    console.log('Downloading onboarding checklist PDF');
     alert('In production, this would download: CyberShield_Client_Onboarding_Checklist.pdf');
   };
 
