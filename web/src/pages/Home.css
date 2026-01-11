@@ -1,46 +1,41 @@
 .home {
   width: 100%;
+  position: relative;
+}
+
+.home > section:not(.hero) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: var(--color-white);
-  padding: var(--spacing-2xl) 0;
-  text-align: center;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-white);
+  height: 100vh;
 }
 
-.hero-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.hero-title {
-  font-size: var(--font-size-5xl);
-  font-weight: 700;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-white);
-  line-height: 1.2;
-}
-
-.hero-subtitle {
-  display: block;
-  color: var(--color-accent-light);
-  font-weight: 400;
-}
-
-.hero-description {
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--spacing-xl);
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.6;
-}
-
-.hero-cta {
+.hero-image-container {
+  width: 100%;
+  height: 100%;
   display: flex;
-  gap: var(--spacing-md);
   justify-content: center;
-  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+}
+
+.hero-branding-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .btn-large {
@@ -50,108 +45,149 @@
 
 /* Services Overview Section */
 .services-overview {
-  padding: var(--spacing-2xl) 0;
-  background-color: var(--color-white);
+  padding: calc(var(--spacing-2xl) * 1.5) 0 var(--spacing-2xl);
+  margin-top: 100vh;
+  background-color: var(--color-accent-bg);
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .section-header h2 {
   color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.section-header p {
+.section-subtitle {
   color: var(--color-text-light);
   font-size: var(--font-size-lg);
+  line-height: 1.7;
+  margin-bottom: 0;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .service-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray);
+  background-color: var(--color-accent-bg-light);
+  border: 1px solid var(--color-accent-light);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--spacing-xl);
   transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .service-card:hover {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
 }
 
+.service-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
 .service-card h3 {
-  color: var(--color-primary);
-  margin-bottom: var(--spacing-sm);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .service-card p {
   color: var(--color-text-light);
-  margin-bottom: var(--spacing-md);
-  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.7;
+  flex-grow: 1;
 }
 
 .service-link {
   color: var(--color-primary);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
-  transition: gap var(--transition-fast);
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-base);
+  margin-top: auto;
 }
 
 .service-link:hover {
   gap: var(--spacing-sm);
+  color: var(--color-primary-dark);
 }
 
-/* Features Section */
-.features {
-  padding: var(--spacing-2xl) 0;
+.services-cta {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+}
+
+/* Benefits Section */
+.benefits {
+  padding: calc(var(--spacing-2xl) * 1.5) 0;
   background-color: var(--color-light-gray);
 }
 
-.features-grid {
+.benefits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
 }
 
-.feature-card {
-  background-color: var(--color-white);
+.benefit-card {
+  background-color: var(--color-accent-bg-light);
   border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+  padding: var(--spacing-xl);
   text-align: center;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base);
+  transition: all var(--transition-base);
+  border: 1px solid var(--color-accent-light);
 }
 
-.feature-card:hover {
-  box-shadow: var(--shadow-md);
+.benefit-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
 }
 
-.feature-icon {
+.benefit-icon {
   font-size: 3rem;
   margin-bottom: var(--spacing-md);
+  display: block;
 }
 
-.feature-card h3 {
+.benefit-card h3 {
   color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
 }
 
-.feature-card p {
+.benefit-card p {
   color: var(--color-text-light);
   margin-bottom: 0;
+  line-height: 1.7;
+  font-size: var(--font-size-base);
 }
 
 /* CTA Section */
@@ -160,22 +196,40 @@
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: var(--color-white);
   text-align: center;
+  position: relative;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(91, 155, 213, 0.95) 0%, rgba(74, 139, 194, 0.95) 100%);
+  z-index: 0;
 }
 
 .cta-content {
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .cta-content h2 {
   color: var(--color-white);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .cta-content p {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.95);
   font-size: var(--font-size-lg);
   margin-bottom: var(--spacing-xl);
+  line-height: 1.7;
 }
 
 .cta-buttons {
@@ -186,16 +240,27 @@
 }
 
 /* Responsive */
+@media (max-width: 992px) {
+  .services-grid,
+  .benefits-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: var(--font-size-4xl);
+  .section-header h2 {
+    font-size: var(--font-size-3xl);
   }
 
-  .hero-subtitle {
-    display: inline;
+  .section-subtitle {
+    font-size: var(--font-size-base);
   }
 
-  .hero-cta,
+  .cta-content h2 {
+    font-size: var(--font-size-3xl);
+  }
+
   .cta-buttons {
     flex-direction: column;
     align-items: stretch;
@@ -206,7 +271,18 @@
   }
 
   .services-grid,
-  .features-grid {
+  .benefits-grid {
     grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .service-card,
+  .benefit-card {
+    padding: var(--spacing-lg);
+  }
+
+  .services-overview,
+  .benefits {
+    padding: var(--spacing-2xl) 0;
   }
 }
