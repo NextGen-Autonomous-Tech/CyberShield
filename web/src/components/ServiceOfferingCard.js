@@ -5,9 +5,6 @@ const ServiceOfferingCard = ({ offering, onLearnMore, onContact }) => {
   return (
     <article className="service-offering-card" aria-labelledby={`offering-${offering.id}-title`}>
       <div className="service-offering-header">
-        <div className="service-offering-icon" aria-hidden="true">
-          {offering.icon}
-        </div>
         <h3 id={`offering-${offering.id}-title`} className="service-offering-title">
           {offering.title}
         </h3>
