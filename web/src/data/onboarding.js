@@ -3,17 +3,18 @@ export const onboardingSteps = [
   {
     id: 1,
     title: 'Initial Consultation',
-    description: 'Schedule and conduct initial discovery call to understand your security needs and objectives',
+    description:
+      'Schedule and conduct initial discovery call to understand your security needs and objectives',
     details: [
       'Schedule consultation call',
       'Complete client questionnaire',
       'Discuss security concerns and goals',
       'Review current security posture',
       'Identify scope and requirements',
-      'Provide initial recommendations'
+      'Provide initial recommendations',
     ],
     estimatedTime: '1-2 hours',
-    deliverables: ['Consultation summary', 'Initial recommendations']
+    deliverables: ['Consultation summary', 'Initial recommendations'],
   },
   {
     id: 2,
@@ -25,10 +26,10 @@ export const onboardingSteps = [
       'Identify key stakeholders',
       'Establish timelines and milestones',
       'Determine resource requirements',
-      'Document scope agreement'
+      'Document scope agreement',
     ],
     estimatedTime: '3-5 business days',
-    deliverables: ['Statement of Work (SOW)', 'Project plan', 'Timeline']
+    deliverables: ['Statement of Work (SOW)', 'Project plan', 'Timeline'],
   },
   {
     id: 3,
@@ -40,10 +41,10 @@ export const onboardingSteps = [
       'Review Service Level Agreement (SLA)',
       'Address any questions or modifications',
       'Execute all agreements',
-      'File signed documents securely'
+      'File signed documents securely',
     ],
     estimatedTime: '5-7 business days',
-    deliverables: ['Signed NDA', 'Signed MSA', 'Signed SLA']
+    deliverables: ['Signed NDA', 'Signed MSA', 'Signed SLA'],
   },
   {
     id: 4,
@@ -55,10 +56,10 @@ export const onboardingSteps = [
       'Configure VPN or secure access methods',
       'Grant necessary system access',
       'Set up shared collaboration tools',
-      'Verify access and connectivity'
+      'Verify access and connectivity',
     ],
     estimatedTime: '2-3 business days',
-    deliverables: ['Access credentials', 'Connection guide', 'Security setup confirmation']
+    deliverables: ['Access credentials', 'Connection guide', 'Security setup confirmation'],
   },
   {
     id: 5,
@@ -70,10 +71,10 @@ export const onboardingSteps = [
       'Review project plan and timeline',
       'Confirm communication protocols',
       'Begin initial information gathering',
-      'Set up project tracking and reporting'
+      'Set up project tracking and reporting',
     ],
     estimatedTime: '1-2 hours',
-    deliverables: ['Kickoff meeting notes', 'Project dashboard access']
+    deliverables: ['Kickoff meeting notes', 'Project dashboard access'],
   },
   {
     id: 6,
@@ -85,10 +86,9 @@ export const onboardingSteps = [
       'Discuss recommendations and priorities',
       'Address questions and clarifications',
       'Finalize remediation roadmap',
-      'Plan next steps and follow-up'
+      'Plan next steps and follow-up',
     ],
     estimatedTime: '1-2 weeks',
-    deliverables: ['Final assessment report', 'Executive presentation', 'Remediation roadmap']
-  }
+    deliverables: ['Final assessment report', 'Executive presentation', 'Remediation roadmap'],
+  },
 ];
-

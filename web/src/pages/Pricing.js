@@ -8,13 +8,13 @@ const Pricing = () => {
   const currentPricing = pricingData[pricingRegion];
   const currency = currentPricing.currency;
 
-  const handleRequestProposal = (tierName) => {
+  const handleRequestProposal = tierName => {
     // In a real implementation, this would navigate to a form or contact page
     console.log(`Request proposal for ${tierName} - ${pricingRegion} pricing`);
     // Could also use: window.location.href = `/contact?tier=${tierName}&region=${pricingRegion}`;
   };
 
-  const handleBookConsultation = (tierName) => {
+  const handleBookConsultation = tierName => {
     // In a real implementation, this would navigate to a booking page
     console.log(`Book consultation for ${tierName} - ${pricingRegion} pricing`);
     // Could also use: window.location.href = `/book?tier=${tierName}&region=${pricingRegion}`;
@@ -27,7 +27,7 @@ const Pricing = () => {
           <div className="pricing-hero-content">
             <h1>Pricing</h1>
             <p>Choose the plan that fits your organization's security needs</p>
-            
+
             {/* Pricing Toggle */}
             <div className="pricing-toggle">
               <button
@@ -53,10 +53,7 @@ const Pricing = () => {
         <div className="container">
           <div className="pricing-grid">
             {currentPricing.tiers.map((tier, index) => (
-              <div
-                key={tier.name}
-                className={`pricing-card ${tier.popular ? 'popular' : ''}`}
-              >
+              <div key={tier.name} className={`pricing-card ${tier.popular ? 'popular' : ''}`}>
                 {tier.popular && (
                   <div className="popular-badge" aria-label="Most Popular">
                     Most Popular
@@ -73,9 +70,7 @@ const Pricing = () => {
                       <>
                         <span className="currency">{currency}</span>
                         <span className="price-amount">{tier.price}</span>
-                        {tier.period && (
-                          <span className="price-period">/{tier.period}</span>
-                        )}
+                        {tier.period && <span className="price-period">/{tier.period}</span>}
                       </>
                     )}
                   </div>
@@ -126,7 +121,10 @@ const Pricing = () => {
         <div className="container">
           <div className="pricing-cta-content">
             <h2>Need a Custom Solution?</h2>
-            <p>Our Enterprise plan offers tailored security solutions for large organizations. Contact us to discuss your specific requirements.</p>
+            <p>
+              Our Enterprise plan offers tailored security solutions for large organizations.
+              Contact us to discuss your specific requirements.
+            </p>
             <div className="pricing-cta-buttons">
               <Link to="/onboarding" className="btn btn-primary btn-large">
                 Start Onboarding
@@ -143,4 +141,3 @@ const Pricing = () => {
 };
 
 export default Pricing;
-

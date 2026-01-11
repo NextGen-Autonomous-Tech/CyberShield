@@ -1,65 +1,45 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { services } from '../data/services';
+import ServiceOfferingCard from '../components/ServiceOfferingCard';
+import { serviceOfferings } from '../data/serviceOfferings';
 import './Services.css';
 
 const Services = () => {
+  const handleLearnMore = offering => {
+    // Future: Navigate to detailed service page
+    // navigate(`/services/${offering.id}`)
+    console.log('Learn more about:', offering.title);
+  };
+
+  const handleContact = offering => {
+    // Navigate to pricing/contact with service context
+    window.location.href = '/pricing';
+  };
+
   return (
     <div className="services-page">
       <section className="services-hero">
         <div className="container">
           <div className="services-hero-content">
-            <h1>Our Services</h1>
-            <p>Comprehensive cybersecurity solutions tailored to your organization's needs</p>
+            <h1>CyberShield — Service Offerings</h1>
+            <p className="services-subtitle">
+              End-to-end cybersecurity services designed to protect, strengthen, and scale modern
+              organizations.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="services-list">
+      <section className="services-content">
         <div className="container">
           <div className="services-grid">
-            {services.map((service) => (
-              <div key={service.id} className="service-detail-card">
-                <h2>{service.title}</h2>
-                <p className="service-short-description">{service.shortDescription}</p>
-                
-                <div className="service-preview">
-                  <div className="service-section">
-                    <h3>Problem We Solve</h3>
-                    <p>{service.problem}</p>
-                  </div>
-
-                  <div className="service-section">
-                    <h3>Our Solution</h3>
-                    <p>{service.solution}</p>
-                  </div>
-
-                  <div className="service-section">
-                    <h3>Key Deliverables</h3>
-                    <ul>
-                      {service.deliverables.slice(0, 4).map((deliverable, index) => (
-                        <li key={index}>{deliverable}</li>
-                      ))}
-                      {service.deliverables.length > 4 && (
-                        <li className="more-indicator">+{service.deliverables.length - 4} more</li>
-                      )}
-                    </ul>
-                  </div>
-
-                  <div className="service-compliance">
-                    <strong>Compliance:</strong> {service.compliance}
-                  </div>
-                </div>
-
-                <div className="service-cta">
-                  <Link to={`/services/${service.id}`} className="btn btn-primary">
-                    Learn More
-                  </Link>
-                  <Link to="/pricing" className="btn btn-outline">
-                    View Pricing
-                  </Link>
-                </div>
-              </div>
+            {serviceOfferings.map(offering => (
+              <ServiceOfferingCard
+                key={offering.id}
+                offering={offering}
+                onLearnMore={handleLearnMore}
+                onContact={handleContact}
+              />
             ))}
           </div>
         </div>
@@ -68,14 +48,17 @@ const Services = () => {
       <section className="services-cta">
         <div className="container">
           <div className="services-cta-content">
-            <h2>Not Sure Which Service You Need?</h2>
-            <p>Schedule a consultation to discuss your security needs and get personalized recommendations.</p>
+            <h2>Ready to Strengthen Your Security?</h2>
+            <p>
+              Let's discuss how CyberShield can help protect your organization with tailored
+              security solutions.
+            </p>
             <div className="services-cta-buttons">
-              <Link to="/onboarding" className="btn btn-primary btn-large">
-                Schedule Consultation
+              <Link to="/pricing" className="btn btn-primary btn-large">
+                View Pricing
               </Link>
-              <Link to="/resources" className="btn btn-outline btn-large">
-                View Resources
+              <Link to="/onboarding" className="btn btn-outline btn-large">
+                Get Started
               </Link>
             </div>
           </div>
@@ -86,4 +69,3 @@ const Services = () => {
 };
 
 export default Services;
-

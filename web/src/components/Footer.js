@@ -7,23 +7,23 @@ const Footer = () => {
 
   const footerLinks = {
     services: [
-      { path: '/services/security-assessment', label: 'Security Assessment' },
-      { path: '/services/devsecops', label: 'DevSecOps Integration' },
-      { path: '/services/managed-security', label: 'Managed Security' },
-      { path: '/services/compliance', label: 'Compliance & Certification' }
+      { path: '/services', label: 'Service Offerings' },
+      { path: '/pricing', label: 'Pricing' },
+      { path: '/resources', label: 'Resources' },
+      { path: '/contracts', label: 'Contracts & SLAs' },
     ],
     resources: [
       { path: '/pricing', label: 'Pricing' },
       { path: '/resources', label: 'Proposal Templates' },
       { path: '/contracts', label: 'Contracts & SLAs' },
-      { path: '/onboarding', label: 'Client Onboarding' }
+      { path: '/onboarding', label: 'Client Onboarding' },
     ],
     company: [
       { path: '/', label: 'About' },
       { path: '/', label: 'Contact' },
       { path: '/', label: 'Privacy Policy' },
-      { path: '/', label: 'Terms of Service' }
-    ]
+      { path: '/', label: 'Terms of Service' },
+    ],
   };
 
   return (
@@ -36,15 +36,15 @@ const Footer = () => {
               <span className="logo-text">CyberShield</span>
             </Link>
             <p className="footer-description">
-              Professional cybersecurity services for African and global markets.
-              Protecting your business with expert security solutions.
+              Professional cybersecurity services for African and global markets. Protecting your
+              business with expert security solutions.
             </p>
           </div>
 
           <div className="footer-section">
             <h4 className="footer-heading">Services</h4>
             <ul className="footer-links">
-              {footerLinks.services.map((link) => (
+              {footerLinks.services.map(link => (
                 <li key={link.path}>
                   <Link to={link.path}>{link.label}</Link>
                 </li>
@@ -55,7 +55,7 @@ const Footer = () => {
           <div className="footer-section">
             <h4 className="footer-heading">Resources</h4>
             <ul className="footer-links">
-              {footerLinks.resources.map((link) => (
+              {footerLinks.resources.map(link => (
                 <li key={link.path}>
                   <Link to={link.path}>{link.label}</Link>
                 </li>
@@ -76,9 +76,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">
-            &copy; {currentYear} CyberShield. All rights reserved.
-          </p>
+          <p className="footer-copyright">&copy; {currentYear} CyberShield. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -86,4 +84,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

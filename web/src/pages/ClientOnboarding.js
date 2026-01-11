@@ -6,7 +6,7 @@ import './ClientOnboarding.css';
 const ClientOnboarding = () => {
   const [completedSteps, setCompletedSteps] = useState(new Set());
 
-  const toggleStep = (stepId) => {
+  const toggleStep = stepId => {
     const newCompleted = new Set(completedSteps);
     if (newCompleted.has(stepId)) {
       newCompleted.delete(stepId);
@@ -47,9 +47,7 @@ const ClientOnboarding = () => {
                 <span className="progress-count">
                   {completedCount} of {totalSteps} completed
                 </span>
-                <span className="progress-percentage">
-                  {Math.round(progressPercentage)}%
-                </span>
+                <span className="progress-percentage">{Math.round(progressPercentage)}%</span>
               </div>
             </div>
             <div className="progress-bar-container">
@@ -94,7 +92,7 @@ const ClientOnboarding = () => {
                         aria-checked={isCompleted}
                         aria-label={`Step ${step.id}: ${step.title} - ${isCompleted ? 'completed' : 'not completed'}`}
                         tabIndex={isActive ? 0 : -1}
-                        onKeyDown={(e) => {
+                        onKeyDown={e => {
                           if (isActive && (e.key === 'Enter' || e.key === ' ')) {
                             e.preventDefault();
                             toggleStep(step.id);
@@ -149,8 +147,8 @@ const ClientOnboarding = () => {
           <div className="onboarding-cta-content">
             <h2>Ready to Begin?</h2>
             <p>
-              If you're ready to start the onboarding process, contact us to schedule your initial consultation 
-              and begin Step 1 of the checklist.
+              If you're ready to start the onboarding process, contact us to schedule your initial
+              consultation and begin Step 1 of the checklist.
             </p>
             <div className="onboarding-cta-buttons">
               <Link to="/onboarding" className="btn btn-primary btn-large">
@@ -168,4 +166,3 @@ const ClientOnboarding = () => {
 };
 
 export default ClientOnboarding;
-

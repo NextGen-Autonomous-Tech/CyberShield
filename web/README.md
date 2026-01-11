@@ -59,6 +59,25 @@ npm start
 
 The site will open at `http://localhost:3000`
 
+### Development Scripts
+
+```bash
+# Run linting
+npm run lint
+
+# Fix linting issues automatically
+npm run lint:fix
+
+# Format code with Prettier
+npm run format
+
+# Check code formatting
+npm run format:check
+
+# Run both lint and format checks
+npm run validate
+```
+
 ### Building for Production
 
 From the `web` directory:
@@ -263,6 +282,46 @@ Uses consistent spacing scale defined as CSS variables:
 - `--spacing-lg`: 2rem
 - `--spacing-xl`: 3rem
 - `--spacing-2xl`: 4rem
+
+## Code Quality
+
+### Linting
+
+The project uses ESLint with React App configuration. Run linting with:
+
+```bash
+npm run lint
+```
+
+To automatically fix linting issues:
+
+```bash
+npm run lint:fix
+```
+
+### Formatting
+
+The project uses Prettier for code formatting. Format code with:
+
+```bash
+npm run format
+```
+
+To check formatting without making changes:
+
+```bash
+npm run format:check
+```
+
+### Pre-commit Validation
+
+Before committing, validate your code:
+
+```bash
+npm run validate
+```
+
+This runs both linting and format checks.
 
 ## Deployment
 

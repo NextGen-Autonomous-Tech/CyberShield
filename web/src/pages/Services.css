@@ -1,5 +1,6 @@
 .services-page {
   width: 100%;
+  background-color: var(--color-white);
 }
 
 /* Services Hero */
@@ -10,132 +11,41 @@
   text-align: center;
 }
 
+.services-hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .services-hero-content h1 {
   color: var(--color-white);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-5xl);
+  font-weight: 700;
 }
 
-.services-hero-content > p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: var(--font-size-lg);
+.services-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: var(--font-size-xl);
+  line-height: 1.6;
+  margin-bottom: 0;
+  font-weight: 400;
 }
 
-/* Services List */
-.services-list {
+/* Services Content */
+.services-content {
   padding: var(--spacing-2xl) 0;
   background-color: var(--color-white);
 }
 
 .services-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: var(--spacing-xl);
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.service-detail-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-xl);
-  transition: all var(--transition-base);
-}
-
-.service-detail-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.service-detail-card h2 {
-  color: var(--color-primary);
-  margin-bottom: var(--spacing-sm);
-}
-
-.service-short-description {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-light);
-  margin-bottom: var(--spacing-lg);
-  font-weight: 500;
-}
-
-.service-preview {
-  margin-bottom: var(--spacing-lg);
-}
-
-.service-section {
-  margin-bottom: var(--spacing-lg);
-}
-
-.service-section:last-child {
-  margin-bottom: 0;
-}
-
-.service-section h3 {
-  font-size: var(--font-size-xl);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-sm);
-  font-weight: 600;
-}
-
-.service-section p {
-  color: var(--color-text-light);
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
-.service-section ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.service-section li {
-  padding: var(--spacing-xs) 0;
-  padding-left: var(--spacing-md);
-  position: relative;
-  color: var(--color-text-light);
-  line-height: 1.6;
-}
-
-.service-section li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: var(--color-primary);
-  font-weight: bold;
-  font-size: 1.2em;
-}
-
-.service-section li.more-indicator {
-  color: var(--color-primary);
-  font-style: italic;
-}
-
-.service-compliance {
-  padding: var(--spacing-md);
-  background-color: var(--color-light-gray);
-  border-left: 3px solid var(--color-accent);
-  border-radius: var(--radius-sm);
-  margin-top: var(--spacing-lg);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-}
-
-.service-compliance strong {
-  color: var(--color-text);
-  font-weight: 600;
-  display: block;
-  margin-bottom: var(--spacing-xs);
-}
-
-.service-cta {
-  display: flex;
-  gap: var(--spacing-md);
-  flex-wrap: wrap;
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-gray);
-}
-
-/* Services CTA */
+/* CTA Section */
 .services-cta {
   padding: var(--spacing-2xl) 0;
   background-color: var(--color-light-gray);
@@ -148,12 +58,14 @@
 }
 
 .services-cta-content h2 {
+  color: var(--color-text);
   margin-bottom: var(--spacing-sm);
 }
 
 .services-cta-content p {
   color: var(--color-text-light);
   font-size: var(--font-size-lg);
+  line-height: 1.6;
   margin-bottom: var(--spacing-xl);
 }
 
@@ -165,17 +77,25 @@
 }
 
 /* Responsive */
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
 @media (max-width: 768px) {
-  .service-detail-card {
-    padding: var(--spacing-lg);
+  .services-hero-content h1 {
+    font-size: var(--font-size-4xl);
   }
 
-  .service-cta {
-    flex-direction: column;
+  .services-subtitle {
+    font-size: var(--font-size-lg);
   }
 
-  .service-cta .btn {
-    width: 100%;
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
   }
 
   .services-cta-buttons {
@@ -188,3 +108,12 @@
   }
 }
 
+@media (max-width: 480px) {
+  .services-hero {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .services-content {
+    padding: var(--spacing-xl) 0;
+  }
+}
