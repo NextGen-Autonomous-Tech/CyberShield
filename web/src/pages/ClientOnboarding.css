@@ -23,7 +23,7 @@
 /* Onboarding Content */
 .onboarding-content {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--color-white);
+  background-color: var(--color-accent-bg);
 }
 
 /* Progress Overview */

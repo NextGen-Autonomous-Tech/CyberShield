@@ -1,10 +1,10 @@
 .header {
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-gray);
+  background-color: var(--color-accent);
+  border-bottom: 1px solid var(--color-accent-dark);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .header-content {
@@ -20,13 +20,14 @@
   gap: var(--spacing-xs);
   font-size: var(--font-size-xl);
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-text);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .header-logo:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-text);
+  opacity: 0.9;
 }
 
 .logo-icon {
@@ -93,16 +94,18 @@
   font-weight: 500;
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
-  transition: color var(--transition-fast);
+  transition: all var(--transition-fast);
   position: relative;
 }
 
 .nav-link:hover {
-  color: var(--color-primary);
+  color: var(--color-text);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .nav-link.active {
-  color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 .nav-link.active::after {
@@ -112,7 +115,7 @@
   left: var(--spacing-sm);
   right: var(--spacing-sm);
   height: 2px;
-  background-color: var(--color-primary);
+  background-color: var(--color-text);
 }
 
 .nav-cta {
@@ -134,7 +137,7 @@
     width: 80%;
     max-width: 300px;
     height: 100vh;
-    background-color: var(--color-white);
+    background-color: var(--color-accent);
     flex-direction: column;
     align-items: flex-start;
     padding: var(--spacing-2xl) var(--spacing-lg);

@@ -1,6 +1,6 @@
 .services-page {
   width: 100%;
-  background-color: var(--color-white);
+  background-color: var(--color-accent-bg);
 }
 
 /* Services Hero */
@@ -34,7 +34,7 @@
 /* Services Content */
 .services-content {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--color-white);
+  background-color: var(--color-accent-bg);
 }
 
 .services-grid {

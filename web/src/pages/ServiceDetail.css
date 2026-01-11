@@ -35,7 +35,7 @@
 /* Service Detail Content */
 .service-detail-content {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--color-white);
+  background-color: var(--color-accent-bg);
 }
 
 .service-detail-grid {
@@ -169,8 +169,8 @@
 }
 
 .sidebar-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray);
+  background-color: var(--color-accent-bg-light);
+  border: 1px solid var(--color-accent-light);
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-shadow: var(--shadow-sm);
