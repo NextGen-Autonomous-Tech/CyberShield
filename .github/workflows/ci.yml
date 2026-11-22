@@ -2,11 +2,7 @@ name: CI
 
 on:
   push:
-    paths:
-      - "audit-commons/**"
   pull_request:
-    paths:
-      - "audit-commons/**"
   workflow_dispatch:
 
 permissions:
@@ -18,9 +14,6 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
-    defaults:
-      run:
-        working-directory: audit-commons
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
