@@ -1,0 +1,90 @@
+import base64
+import json
+
+import httpx
+
+from audit_commons.modules.verify_api import inspect_jwt, verify_api
+
+
+def _jwt(header, payload):
+    def encode(value):
+        return base64.urlsafe_b64encode(json.dumps(value).encode()).decode().rstrip("=")
+
+    return f"{encode(header)}.{encode(payload)}.signature"
+
+
+def test_api_reports_missing_headers_cors_and_reachable_path():
+    seen = []
+
+    def handler(request):
+        seen.append((request.method, request.url.path))
+        if request.url.path == "/.env":
+            return httpx.Response(200, text="must not be included in a report")
+        return httpx.Response(200, headers={"Access-Control-Allow-Origin": "*"})
+
+    findings = verify_api(
+        "http://example.test",
+        transport=httpx.MockTransport(handler),
+    )
+    titles = {finding["title"] for finding in findings}
+    assert "CORS allows every website" in titles
+    assert "Content Security Policy is missing" in titles
+    assert "Sensitive or administrative path is reachable: /.env" in titles
+    assert seen == [
+        ("GET", "/"),
+        ("GET", "/.env"),
+        ("GET", "/actuator"),
+        ("GET", "/docs"),
+    ]
+    assert all("must not be included" not in str(finding) for finding in findings)
+
+
+def test_jwt_flags_unsigned_algorithm_and_missing_expiration():
+    findings = inspect_jwt(_jwt({"alg": "none"}, {"sub": "demo"}))
+    assert {finding["severity"] for finding in findings} == {"high", "medium"}
+    assert all(
+        finding["playbook"] == "playbooks/01-keycloak-jwt-hardening.md"
+        for finding in findings
+    )
+
+
+def test_jwt_with_algorithm_and_expiration_has_no_claim_findings():
+    assert inspect_jwt(_jwt({"alg": "RS256"}, {"sub": "demo", "exp": 9999999999})) == []
+
+
+def test_https_secure_headers_do_not_produce_missing_header_findings():
+    def handler(request):
+        if request.url.path != "/":
+            return httpx.Response(404)
+        return httpx.Response(
+            200,
+            headers={
+                "Strict-Transport-Security": "max-age=31536000",
+                "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+                "X-Frame-Options": "DENY",
+                "Access-Control-Allow-Origin": "https://clinic.example",
+            },
+        )
+
+    findings = verify_api(
+        "https://clinic.example",
+        transport=httpx.MockTransport(handler),
+    )
+    assert not any(
+        finding["title"]
+        in {
+            "HSTS header is missing",
+            "Content Security Policy is missing",
+            "Clickjacking protection is missing",
+            "CORS allows every website",
+        }
+        for finding in findings
+    )
+
+
+def test_malformed_jwt_is_reported_without_raising():
+    assert inspect_jwt("not-a-jwt")[0]["severity"] == "info"
+
+
+def test_non_ascii_jwt_is_reported_without_raising():
+    assert inspect_jwt("é.é.signature")[0]["severity"] == "info"
