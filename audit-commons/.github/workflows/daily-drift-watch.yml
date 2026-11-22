@@ -1,0 +1,36 @@
+name: Daily drift watch
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    if: ${{ vars.AUDIT_TARGET != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: audit-commons
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: pip install .
+      - name: Require a reviewed baseline
+        run: |
+          if [ ! -f "$BASELINE" ]; then
+            echo "No baseline found at $BASELINE. Create and review one locally, then commit it."
+            exit 1
+          fi
+        env:
+          BASELINE: ${{ vars.AUDIT_BASELINE || 'auditcommons-baseline.json' }}
+      - name: Compare target to baseline
+        run: audit-commons watch --target "$AUDIT_TARGET" --baseline "$BASELINE"
+        env:
+          AUDIT_TARGET: ${{ vars.AUDIT_TARGET }}
+          BASELINE: ${{ vars.AUDIT_BASELINE || 'auditcommons-baseline.json' }}
