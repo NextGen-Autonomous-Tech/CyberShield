@@ -1,0 +1,7 @@
+{
+  "scopes": [
+    "mail.readwrite",
+    "mail.send",
+    "profile"
+  ]
+}
