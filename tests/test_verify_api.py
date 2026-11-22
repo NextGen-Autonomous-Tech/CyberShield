@@ -43,8 +43,7 @@ def test_jwt_flags_unsigned_algorithm_and_missing_expiration():
     findings = inspect_jwt(_jwt({"alg": "none"}, {"sub": "demo"}))
     assert {finding["severity"] for finding in findings} == {"high", "medium"}
     assert all(
-        finding["playbook"] == "playbooks/01-keycloak-jwt-hardening.md"
-        for finding in findings
+        finding["playbook"] == "playbooks/01-keycloak-jwt-hardening.md" for finding in findings
     )
 
 

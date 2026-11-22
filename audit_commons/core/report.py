@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +27,7 @@ def build_report(
     grade = "GREEN" if score >= 85 else "YELLOW" if score >= 60 else "RED"
     return {
         "format": "auditcommons-report-v1",
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "target": target,
         "scan_types": scan_types or [],
         "score": score,
@@ -70,7 +70,10 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines.extend(
         [
             "---",
-            "This automated snapshot is a starting point, not a penetration test or a certification.",
+            (
+                "This automated snapshot is a starting point, not a penetration test "
+                "or a certification."
+            ),
             "",
         ]
     )
@@ -81,8 +84,6 @@ def write_report(report: dict[str, Any], output_path: Path) -> tuple[Path, Path]
     """Write JSON and Markdown reports; return both paths."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     markdown_path = output_path.with_suffix(".md")
-    output_path.write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    output_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     markdown_path.write_text(render_markdown(report), encoding="utf-8")
     return output_path, markdown_path

@@ -53,7 +53,10 @@ def inspect_jwt(token: str) -> list[dict[str, Any]]:
                 _finding(
                     "high",
                     "JWT permits the unsigned 'none' algorithm",
-                    "The decoded token header declares alg=none. This check does not verify its signature.",
+                    (
+                        "The decoded token header declares alg=none. This check does not "
+                        "verify its signature."
+                    ),
                     "Reject unsigned JWTs and allowlist the expected signing algorithm.",
                     JWT_PLAYBOOK,
                 )
@@ -106,8 +109,14 @@ def verify_api(
                     _finding(
                         "medium",
                         "HSTS header is missing",
-                        "The HTTPS response does not tell browsers to prefer HTTPS in future visits.",
-                        "Enable Strict-Transport-Security after confirming HTTPS works across the whole site.",
+                        (
+                            "The HTTPS response does not tell browsers to prefer HTTPS in "
+                            "future visits."
+                        ),
+                        (
+                            "Enable Strict-Transport-Security after confirming HTTPS works "
+                            "across the whole site."
+                        ),
                         PLAYBOOK_HEADERS,
                     )
                 )
@@ -117,7 +126,10 @@ def verify_api(
                         "medium",
                         "Content Security Policy is missing",
                         "No CSP header was returned.",
-                        "Start with a report-only policy, then tighten allowed script and connection sources.",
+                        (
+                            "Start with a report-only policy, then tighten allowed script "
+                            "and connection sources."
+                        ),
                         PLAYBOOK_HEADERS,
                     )
                 )
@@ -127,7 +139,10 @@ def verify_api(
                         "low",
                         "Clickjacking protection is missing",
                         "Neither X-Frame-Options nor a CSP frame-ancestors directive was found.",
-                        "Set an appropriate X-Frame-Options value or CSP frame-ancestors directive.",
+                        (
+                            "Set an appropriate X-Frame-Options value or CSP frame-ancestors "
+                            "directive."
+                        ),
                         PLAYBOOK_HEADERS,
                     )
                 )
@@ -149,8 +164,14 @@ def verify_api(
                         _finding(
                             "high" if path == ".env" else "medium",
                             f"Sensitive or administrative path is reachable: /{path}",
-                            f"A GET request returned HTTP {response.status_code}; the response body was discarded.",
-                            "Confirm the route is intended to be public; remove it or add access controls if not.",
+                            (
+                                f"A GET request returned HTTP {response.status_code}; "
+                                "the response body was discarded."
+                            ),
+                            (
+                                "Confirm the route is intended to be public; remove it or "
+                                "add access controls if not."
+                            ),
                             PLAYBOOK_HEADERS,
                         )
                     )

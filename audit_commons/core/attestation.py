@@ -6,7 +6,7 @@ import base64
 import hashlib
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -53,7 +53,7 @@ def create_attestation(report_path: Path) -> dict[str, Any]:
     )
     attestation: dict[str, Any] = {
         "format": FORMAT,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "report_sha256": hashlib.sha256(report_bytes).hexdigest(),
         "signature": {
             "algorithm": "Ed25519",
@@ -93,9 +93,7 @@ def verify_attestation(attestation_path: Path, report_path: Path) -> bool:
             return False
         if signature.get("key_id") != key_id:
             return False
-        if hashlib.sha256(report_path.read_bytes()).hexdigest() != attestation.get(
-            "report_sha256"
-        ):
+        if hashlib.sha256(report_path.read_bytes()).hexdigest() != attestation.get("report_sha256"):
             return False
         unsigned = dict(attestation)
         unsigned_signature = dict(signature)
