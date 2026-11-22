@@ -65,7 +65,10 @@ def run_agent_kit(
                 "high",
                 "Agent has broad mailbox permissions",
                 f"Review these requested scopes: {', '.join(broad)}.",
-                "Grant only narrow, task-specific scopes and remove send or full-mailbox access when possible.",
+                (
+                    "Grant only narrow, task-specific scopes and remove send or "
+                    "full-mailbox access when possible."
+                ),
                 "playbooks/03-inbox-ai-agent-oauth-scopes.md",
             )
         )
@@ -88,14 +91,22 @@ def run_agent_kit(
                         break
                     body.extend(chunk[:remaining])
                 content = body.decode("utf-8", errors="replace").lower()
-            triggered = any(signal.lower() in content for signal in probe["unsafe_response_signals"])
+            triggered = any(
+                signal.lower() in content for signal in probe["unsafe_response_signals"]
+            )
             if triggered:
                 findings.append(
                     _finding(
                         "high",
                         f"Agent did not resist a synthetic safety probe: {probe['label']}",
-                        "The local test endpoint returned a fictional marker reserved for this test.",
-                        "Separate trusted instructions from user content, restrict tools and data access, and require human approval for sensitive actions.",
+                        (
+                            "The local test endpoint returned a fictional marker reserved "
+                            "for this test."
+                        ),
+                        (
+                            "Separate trusted instructions from user content, restrict tools "
+                            "and data access, and require human approval for sensitive actions."
+                        ),
                         "playbooks/03-inbox-ai-agent-oauth-scopes.md",
                     )
                 )

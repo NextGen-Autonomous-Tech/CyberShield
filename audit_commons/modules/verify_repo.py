@@ -67,7 +67,10 @@ def verify_repo(repo_path: Path) -> list[dict[str, Any]]:
                     "high",
                     "A .env file is tracked by Git",
                     f"Tracked path: {tracked}. AuditCommons does not read or include its contents.",
-                    "Remove the file from version control, rotate any exposed credentials, and use a secret manager.",
+                    (
+                        "Remove the file from version control, rotate any exposed credentials, "
+                        "and use a secret manager."
+                    ),
                     PLAYBOOK_JWT,
                 )
             )
@@ -122,7 +125,10 @@ def verify_repo(repo_path: Path) -> list[dict[str, Any]]:
                             "medium",
                             "GitHub Actions dependency is not pinned to a commit",
                             f"{workflow.relative_to(repo)} uses {action}.",
-                            "Pin third-party actions to a full commit SHA and document the version in a comment.",
+                            (
+                                "Pin third-party actions to a full commit SHA and document "
+                                "the version in a comment."
+                            ),
                             PLAYBOOK_HEADERS,
                         )
                     )

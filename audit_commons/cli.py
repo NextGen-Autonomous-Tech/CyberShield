@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Optional
+from typing import Annotated, Any
 
 import httpx
 import typer
@@ -44,15 +44,16 @@ def _show_findings(findings: list[dict[str, Any]]) -> None:
 
 @app.command()
 def verify(
-    url: str = typer.Option(..., "--url", help="HTTP(S) service to check."),
-    repo: Path = typer.Option(..., "--repo", help="Local Git repository to inspect."),
-    out: Path = typer.Option(..., "--out", help="Path for the JSON report."),
-    jwt_token: Optional[str] = typer.Option(
-        None,
-        "--jwt-token",
-        envvar="AUDIT_COMMONS_JWT_TOKEN",
-        help="Optional synthetic JWT to inspect; never pass a production token.",
-    ),
+    url: Annotated[str, typer.Option(help="HTTP(S) service to check.")],
+    repo: Annotated[Path, typer.Option(help="Local Git repository to inspect.")],
+    out: Annotated[Path, typer.Option(help="Path for the JSON report.")],
+    jwt_token: Annotated[
+        str | None,
+        typer.Option(
+            envvar="AUDIT_COMMONS_JWT_TOKEN",
+            help="Optional synthetic JWT to inspect; never pass a production token.",
+        ),
+    ] = None,
 ) -> None:
     """Check selected HTTP headers, common paths, JWT claims, and repository settings."""
     try:
@@ -73,8 +74,8 @@ def verify(
 
 @app.command()
 def attest(
-    report: Path = typer.Option(..., "--report", help="JSON report to attest."),
-    out: Path = typer.Option(..., "--out", help="Path for the attestation JSON."),
+    report: Annotated[Path, typer.Option(help="JSON report to attest.")],
+    out: Annotated[Path, typer.Option(help="Path for the attestation JSON.")],
 ) -> None:
     """Sign a report digest with Ed25519 for sharing and later integrity checks."""
     try:
@@ -89,10 +90,8 @@ def attest(
 
 @app.command("agent-kit")
 def agent_kit(
-    endpoint: str = typer.Option(..., "--endpoint", help="Local loopback agent endpoint."),
-    oauth_manifest: Path = typer.Option(
-        ..., "--oauth-manifest", help="JSON OAuth scope manifest."
-    ),
+    endpoint: Annotated[str, typer.Option(help="Local loopback agent endpoint.")],
+    oauth_manifest: Annotated[Path, typer.Option(help="JSON OAuth scope manifest.")],
 ) -> None:
     """Check OAuth scope breadth and send fictional probes to a local agent only."""
     try:
@@ -114,11 +113,12 @@ def agent_kit(
 
 @app.command()
 def watch(
-    target: str = typer.Option(..., "--target", help="HTTP(S) URL or host to snapshot."),
-    baseline: Path = typer.Option(..., "--baseline", help="Baseline JSON file."),
-    init: bool = typer.Option(
-        False, "--init", help="Create and save an initial snapshot instead of comparing."
-    ),
+    target: Annotated[str, typer.Option(help="HTTP(S) URL or host to snapshot.")],
+    baseline: Annotated[Path, typer.Option(help="Baseline JSON file.")],
+    init: Annotated[
+        bool,
+        typer.Option(help="Create and save an initial snapshot instead of comparing."),
+    ] = False,
 ) -> None:
     """Compare HTTP, TLS and loopback-only port observations with a reviewed baseline."""
     try:

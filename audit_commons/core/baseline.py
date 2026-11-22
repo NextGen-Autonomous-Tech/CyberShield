@@ -112,9 +112,7 @@ def _open_local_ports(host: str) -> list[int]:
     return open_ports
 
 
-def snapshot_target(
-    target: str, transport: httpx.BaseTransport | None = None
-) -> dict[str, Any]:
+def snapshot_target(target: str, transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     """Capture TLS, selected headers, a bounded response hash, and loopback ports."""
     normalized = normalize_target(target)
     parsed = urlparse(normalized)
@@ -126,10 +124,7 @@ def snapshot_target(
         max_redirects=0,
     ) as client:
         with client.stream("GET", normalized) as response:
-            headers = {
-                name: response.headers.get(name)
-                for name in WATCHED_HEADERS
-            }
+            headers = {name: response.headers.get(name) for name in WATCHED_HEADERS}
         behavior_hash = _behavior_digest(client, normalized)
         safety_prompt_hash = _safety_prompt_digest(client, normalized)
     return {
