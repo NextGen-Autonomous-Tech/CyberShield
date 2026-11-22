@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-11-22T19:36:43.365853+00:00",
+  "format": "auditcommons-attestation-v1",
+  "report_sha256": "a3d6cd59dc091c59fff55199463406d697d58dbe009906b1b91f247b3cc58488",
+  "signature": {
+    "algorithm": "Ed25519",
+    "key_id": "812a6bcb734a3ca2",
+    "notice": "The embedded key proves integrity only. Trust the signer only after validating this public key through a separate trusted channel.",
+    "public_key": "ecwJey+EFgH0tr+QtkCGDT7HDVaiqgJqdnU5rQSKYuo=",
+    "value": "XJnXRDwPTZL8sCzVmwlc63M5u5r1i+wI+5tMGlJTY62vuFCzDYB0RqiSbhLnNmYF/3kXRff74GnBWsB+anfPAQ=="
+  }
+}
