@@ -9,6 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  monitoring-not-configured:
+    if: ${{ vars.AUDIT_TARGET == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain how to enable live monitoring
+        run: |
+          {
+            echo "## Daily drift watch is not configured"
+            echo
+            echo "No target was checked because the repository variable \`AUDIT_TARGET\` is unset."
+            echo "To enable live monitoring, add \`AUDIT_TARGET\` under **Settings → Secrets and variables → Actions → Variables**."
+            echo "Optionally set \`AUDIT_BASELINE\` to the path of a reviewed baseline JSON file committed to the repository."
+            echo "If unset, the workflow expects \`auditcommons-baseline.json\` at the repository root."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   watch:
     if: ${{ vars.AUDIT_TARGET != '' }}
     runs-on: ubuntu-latest

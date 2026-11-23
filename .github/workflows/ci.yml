@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -27,3 +27,117 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
+      - run: pip-audit
+
+  self-audit:
+    name: Self-audit repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e .
+      - name: Start local HTTP fixture
+        run: |
+          python - <<'PY' > "$RUNNER_TEMP/self-audit-fixture.log" 2>&1 &
+          from http.server import BaseHTTPRequestHandler, HTTPServer
+
+          class Handler(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_response(200 if self.path == "/" else 404)
+                  self.end_headers()
+                  if self.path == "/":
+                      self.wfile.write(b"AuditCommons self-audit fixture")
+
+              def log_message(self, format, *args):
+                  pass
+
+          HTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+          PY
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/self-audit-fixture.log"
+          exit 1
+      - name: Audit repository and reject high-severity findings
+        run: |
+          audit-commons verify --url http://127.0.0.1:8765/ --repo . --out self-audit-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("self-audit-report.json").read_text(encoding="utf-8"))
+          high_findings = [
+              finding
+              for finding in report["findings"]
+              if finding.get("severity", "").lower() in {"high", "critical"}
+          ]
+          if high_findings:
+              raise SystemExit(f"High-severity self-audit findings: {high_findings}")
+          print(f"Self-audit passed with {report['finding_count']} non-high findings.")
+          PY
+
+  integration-e2e:
+    name: End-to-end CLI smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e .
+      - name: Start local clinic demo
+        run: |
+          python examples/vulnerable_clinic_app/app.py > "$RUNNER_TEMP/clinic-demo.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/clinic-demo.log"
+          exit 1
+      - name: Verify the demo and create a report
+        run: audit-commons verify --url http://127.0.0.1:5000/ --repo . --out clinic-report.json
+      - name: Confirm the intentionally vulnerable agent is detected
+        run: |
+          set +e
+          audit-commons agent-kit \
+            --endpoint http://127.0.0.1:5000/agent \
+            --oauth-manifest examples/vulnerable_clinic_app/oauth_scopes.json \
+            > "$RUNNER_TEMP/agent-kit.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/agent-kit.log"
+          if [ "$status" -ne 1 ]; then
+            echo "Expected agent-kit to report RED and exit 1; got exit $status."
+            exit 1
+          fi
+          grep -q "Agent scorecard: RED" "$RUNNER_TEMP/agent-kit.log"
+      - name: Attest the generated report
+        run: audit-commons attest --report clinic-report.json --out clinic-attestation.json
+      - name: Initialize and compare a drift baseline
+        run: |
+          audit-commons watch --target http://127.0.0.1:5000/ --baseline clinic-baseline.json --init
+          audit-commons watch --target http://127.0.0.1:5000/ --baseline clinic-baseline.json
+      - name: Verify generated JSON artifacts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from audit_commons.core.attestation import verify_attestation
+
+          report = json.loads(Path("clinic-report.json").read_text(encoding="utf-8"))
+          attestation = json.loads(Path("clinic-attestation.json").read_text(encoding="utf-8"))
+          baseline = json.loads(Path("clinic-baseline.json").read_text(encoding="utf-8"))
+          assert report["format"] == "auditcommons-report-v1"
+          assert attestation["format"] == "auditcommons-attestation-v1"
+          assert verify_attestation(Path("clinic-attestation.json"), Path("clinic-report.json"))
+          assert baseline["format"] == "auditcommons-baseline-v1"
+          PY
