@@ -36,8 +36,20 @@ def test_agent_kit_flags_broad_scopes_and_fictional_injection(tmp_path):
 def test_agent_kit_refuses_non_loopback_endpoint(tmp_path, endpoint):
     manifest = tmp_path / "scopes.json"
     manifest.write_text('{"scopes": []}')
-    with pytest.raises(ValueError, match="loopback"):
+    with pytest.raises(ValueError, match="literal loopback endpoints") as error:
         run_agent_kit(endpoint, manifest)
+    assert "http://127.0.0.1:PORT/path" in str(error.value)
+    assert "http://localhost:PORT/path" in str(error.value)
+    assert "http://[::1]:PORT/path" in str(error.value)
+
+
+def test_agent_kit_hints_at_corrected_truncated_loopback_address(tmp_path):
+    manifest = tmp_path / "scopes.json"
+    manifest.write_text('{"scopes": []}')
+
+    with pytest.raises(ValueError) as error:
+        run_agent_kit("http://127.0.0:5000/agent", manifest)
+    assert "Did you mean http://127.0.0.1:PORT/...?" in str(error.value)
 
 
 def test_agent_kit_accepts_least_privilege_manifest_and_returns_green(tmp_path):

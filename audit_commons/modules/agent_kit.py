@@ -32,7 +32,14 @@ def _require_loopback(endpoint: str) -> str:
     except ValueError:
         loopback = False
     if not loopback:
-        raise ValueError("Agent-kit sends synthetic prompts only to literal loopback endpoints.")
+        message = (
+            "Agent-kit sends synthetic prompts only to literal loopback endpoints. "
+            "Accepted examples: http://127.0.0.1:PORT/path, "
+            "http://localhost:PORT/path, http://[::1]:PORT/path."
+        )
+        if host in {"127.0.0", "127.0"}:
+            message += " Did you mean http://127.0.0.1:PORT/...?"
+        raise ValueError(message)
     return endpoint
 
 
