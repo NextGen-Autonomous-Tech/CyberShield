@@ -129,6 +129,9 @@ scorecard is an initial review, not evidence that an agent is safe.
 
 `watch --init` creates a JSON snapshot. Later runs compare the certificate
 fingerprint, selected response headers, and a hash of a bounded root response.
+Query strings remain part of the HTTP requests, but are omitted from the stored
+and displayed target to avoid persisting or printing token-like values; the
+scheme, host, and path still identify the endpoint.
 For an explicitly local `/agent` URL, the snapshot also records a hash of the
 fictional safety-prompt responses. Ports are checked only for loopback
 targets, against a short fixed list. Remote hosts are never port-scanned.

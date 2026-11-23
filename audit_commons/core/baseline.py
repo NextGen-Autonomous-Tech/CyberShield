@@ -116,6 +116,7 @@ def snapshot_target(target: str, transport: httpx.BaseTransport | None = None) -
     """Capture TLS, selected headers, a bounded response hash, and loopback ports."""
     normalized = normalize_target(target)
     parsed = urlparse(normalized)
+    baseline_target = urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", "", ""))
     fingerprint = _certificate_fingerprint(normalized)
     with httpx.Client(
         transport=transport,
@@ -129,7 +130,7 @@ def snapshot_target(target: str, transport: httpx.BaseTransport | None = None) -
         safety_prompt_hash = _safety_prompt_digest(client, normalized)
     return {
         "format": "auditcommons-baseline-v1",
-        "target": normalized,
+        "target": baseline_target,
         "tls_certificate_sha256": fingerprint,
         "security_headers": headers,
         "response_behavior_sha256": behavior_hash,

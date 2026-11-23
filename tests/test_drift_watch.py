@@ -1,6 +1,6 @@
 import httpx
 
-from audit_commons.core.baseline import diff_baseline, snapshot_target
+from audit_commons.core.baseline import diff_baseline, snapshot_target, write_baseline
 
 
 def test_drift_diff_detects_headers_behavior_certificate_and_new_port():
@@ -43,6 +43,27 @@ def test_remote_baseline_never_reports_a_port_scan():
         "port_check_scope": "skipped for non-loopback targets",
     }
     assert diff_baseline(baseline, current) == []
+
+
+def test_snapshot_does_not_persist_query_or_fragment_in_target(tmp_path):
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(200, text="safe response")
+
+    snapshot = snapshot_target(
+        "http://example.test/clinic?access_token=secret-value#private-fragment",
+        transport=httpx.MockTransport(handler),
+    )
+    baseline_path = tmp_path / "baseline.json"
+    write_baseline(snapshot, baseline_path)
+    persisted = baseline_path.read_text(encoding="utf-8")
+
+    assert snapshot["target"] == "http://example.test/clinic"
+    assert all(request.url.query == b"access_token=secret-value" for request in requests)
+    assert "secret-value" not in persisted
+    assert "private-fragment" not in persisted
 
 
 def test_safety_prompt_snapshot_is_confined_to_local_agent_endpoint(monkeypatch):
