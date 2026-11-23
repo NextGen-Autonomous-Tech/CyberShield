@@ -29,6 +29,8 @@ repository exposure findings to it.
 
 **Effort:** S. **Risk:** Low; documentation and finding links only.
 
+**Phase 2 status:** Done — commit `9f3a1834503f6a50e8bcfd0cb7c08d21cffbc5b0`.
+
 ## 2. Reachability false positives and response bodies
 
 **Current behavior.** `verify` sends one root GET, checks response headers,
@@ -66,6 +68,8 @@ response content.
 classification. **Risk:** Low for status-only clarification; Medium if parsing
 responses, due to privacy and classification errors.
 
+**Phase 2 status:** Done — commit `659f51bc565e1f3564bfd90b0388cc877930d417`.
+
 ## 3. Finding order
 
 **Current behavior.** The terminal table iterates the findings list as given
@@ -84,6 +88,8 @@ and sort once before rendering/writing, preserving source/check order for ties.
 
 **Effort:** S. **Risk:** Low; output ordering changes may affect snapshots or
 consumers that implicitly rely on the current order.
+
+**Phase 2 status:** Done — commit `517a8ff066bbff8121def635fde114a15be0f3c3`.
 
 ## 4. Score formula and documentation
 
@@ -108,6 +114,8 @@ thresholds without explaining the impact on historical reports.
 
 **Effort:** S. **Risk:** Low for documentation; Medium for any scoring-policy
 change because scores across versions would no longer be directly comparable.
+
+**Phase 2 status:** Done — commit `7376cecd78ec6d42cd4486175cc0ced247f5f549`.
 
 ## 5. Repository scan and empty findings
 
@@ -211,6 +219,8 @@ boundary.
 **Effort:** S for message/tests; M for a harness. **Risk:** Low for a clearer
 message; Medium for a proxy, which must not become an unrestricted forwarder.
 
+**Phase 2 status:** Done — commit `f6ab0a76604420a6cf23b4d3aa84aec326730c69`.
+
 ## 8. `attest` signature, keys, and claims
 
 **Current behavior.** The attestation contains `format`, UTC `created_at`,
@@ -248,6 +258,8 @@ needs a migration plan.
 **Effort:** S for documentation; L for adopting a new attestation format or
 trust system. **Risk:** Medium to High; incompatible formats or poorly managed
 keys can undermine verification or create false trust.
+
+**Phase 2 status:** Done — commit `129556a82bf12a1d3d9528d190dbff735e368c8b`.
 
 ## 9. `watch` baseline, drift signal, and remote targets
 
@@ -293,6 +305,8 @@ loopback-only unless separately approved.
 **Effort:** M for target redaction and clearer diff/metadata; L for configurable
 normalization or passive ingestion. **Risk:** Medium; normalization can hide
 meaningful changes, while query redaction can make distinct targets ambiguous.
+
+**Phase 2 status:** Done — commit `05f6462daedd5b4c642ccda861972db8c0a64c02`.
 
 ## Phase 1 summary
 
