@@ -99,12 +99,17 @@ weights.
 
 ### `attest`
 
-Creates an Ed25519 signature over a SHA-256 digest of the report. If
-`AUDIT_COMMONS_ED25519_PRIVATE_KEY` contains a base64-encoded 32-byte Ed25519
-private key, that key is used; otherwise an ephemeral key is generated. The
-ephemeral public key is embedded so the signature can be checked, but it does
-not identify a trusted organization. Verify the signer's public key through a
-separate trusted channel before relying on identity.
+Creates an Ed25519 signature over a SHA-256 digest of the report. This provides
+integrity evidence that the signed report has not changed since signing. It does
+not establish who signed it: the embedded public key alone does not identify a
+trusted person or organization. Trust requires validating the public key through
+a separate channel. By default, each invocation generates an ephemeral key;
+`AUDIT_COMMONS_ED25519_PRIVATE_KEY` can instead provide a base64-encoded
+32-byte Ed25519 private key.
+
+An attestation says "this scan produced this report", not "this system is
+secure". It does not establish audit quality, authorization to scan, scan
+coverage, or compliance with a standard.
 
 The Python API `audit_commons.core.attestation.verify_attestation` checks the
 signature and report digest. The paired files
