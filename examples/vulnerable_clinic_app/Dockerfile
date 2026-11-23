@@ -3,5 +3,6 @@ WORKDIR /app
 COPY app.py .
 RUN pip install --no-cache-dir flask
 EXPOSE 5000
-USER root
+RUN useradd --create-home --uid 10001 appuser
+USER appuser
 CMD ["python", "app.py"]
