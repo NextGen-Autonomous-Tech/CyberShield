@@ -86,6 +86,17 @@ audit-commons verify --url https://your-service.example \
 Use a synthetic JWT only. A decoded JWT is not signature verification. Findings
 link to a suggested guide under `playbooks/`.
 
+## How scoring works
+
+The score is `max(0, 100 - total finding points)`: critical findings subtract
+35 points each, high 20, medium 10, low 4, and info 0. GREEN is 85+, YELLOW is
+60-84, and RED is below 60. For example, two high, one medium, and one low
+finding yield 46.
+
+This score is a heuristic, not a calibrated probability or compliance measure.
+Scores are comparable only between reports made with the same version of the
+weights.
+
 ### `attest`
 
 Creates an Ed25519 signature over a SHA-256 digest of the report. If

@@ -45,6 +45,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- **Target:** {report['target']}",
         f"- **Created:** {report['created_at']}",
         f"- **Score:** {report['score']}/100 ({report['grade']})",
+        (
+            "- **Scoring:** 100 minus per-finding points (critical 35, high 20, medium 10, "
+            "low 4, info 0), floored at 0; GREEN 85+, YELLOW 60-84, RED below 60. "
+            "Heuristic, not a calibrated probability or compliance measure; compare scores "
+            "only with the same version of the weights."
+        ),
         f"- **Findings:** {report['finding_count']}",
         "",
     ]
