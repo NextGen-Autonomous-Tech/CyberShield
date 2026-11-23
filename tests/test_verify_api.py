@@ -36,6 +36,15 @@ def test_api_reports_missing_headers_cors_and_reachable_path():
         ("GET", "/actuator"),
         ("GET", "/docs"),
     ]
+    path_findings = [
+        finding
+        for finding in findings
+        if finding["title"].startswith("Sensitive or administrative path is reachable:")
+    ]
+    assert len(path_findings) == 3
+    assert {finding["playbook"] for finding in path_findings} == {
+        "playbooks/05-exposed-files-and-secrets.md"
+    }
     assert all("must not be included" not in str(finding) for finding in findings)
 
 

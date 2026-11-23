@@ -13,6 +13,7 @@ import httpx
 from audit_commons.core.baseline import normalize_target
 
 PLAYBOOK_HEADERS = "playbooks/02-api-headers-and-cors.md"
+PLAYBOOK_EXPOSED_FILES = "playbooks/05-exposed-files-and-secrets.md"
 JWT_PLAYBOOK = "playbooks/01-keycloak-jwt-hardening.md"
 EXPOSURE_PATHS = (".env", "actuator", "docs")
 
@@ -172,7 +173,7 @@ def verify_api(
                                 "Confirm the route is intended to be public; remove it or "
                                 "add access controls if not."
                             ),
-                            PLAYBOOK_HEADERS,
+                            PLAYBOOK_EXPOSED_FILES,
                         )
                     )
     if jwt_token:
