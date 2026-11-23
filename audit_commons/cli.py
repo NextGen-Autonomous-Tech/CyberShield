@@ -67,7 +67,7 @@ def verify(
     report = build_report(url, findings, ["api", "repository"])
     json_path, markdown_path = write_report(report, out)
     console.print(f"[bold]AuditCommons scorecard:[/] {report['score']}/100 ({report['grade']})")
-    _show_findings(findings)
+    _show_findings(report["findings"])
     console.print(f"JSON report: {json_path}")
     console.print(f"Markdown report: {markdown_path}")
 

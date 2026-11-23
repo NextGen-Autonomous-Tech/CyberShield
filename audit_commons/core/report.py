@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 SEVERITY_POINTS = {"critical": 35, "high": 20, "medium": 10, "low": 4, "info": 0}
+SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 
 
 def build_report(
@@ -16,12 +17,19 @@ def build_report(
     scan_types: list[str] | None = None,
 ) -> dict[str, Any]:
     """Create the stable JSON report shape shared by all audit commands."""
+    ordered_findings = sorted(
+        findings,
+        key=lambda finding: SEVERITY_RANK.get(
+            str(finding.get("severity", "info")).lower(),
+            SEVERITY_RANK["info"],
+        ),
+    )
     score = max(
         0,
         100
         - sum(
             SEVERITY_POINTS.get(str(finding.get("severity", "info")).lower(), 0)
-            for finding in findings
+            for finding in ordered_findings
         ),
     )
     grade = "GREEN" if score >= 85 else "YELLOW" if score >= 60 else "RED"
@@ -32,8 +40,8 @@ def build_report(
         "scan_types": scan_types or [],
         "score": score,
         "grade": grade,
-        "finding_count": len(findings),
-        "findings": findings,
+        "finding_count": len(ordered_findings),
+        "findings": ordered_findings,
     }
 
 
