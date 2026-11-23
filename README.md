@@ -86,14 +86,30 @@ audit-commons verify --url https://your-service.example \
 Use a synthetic JWT only. A decoded JWT is not signature verification. Findings
 link to a suggested guide under `playbooks/`.
 
+## How scoring works
+
+The score is `max(0, 100 - total finding points)`: critical findings subtract
+35 points each, high 20, medium 10, low 4, and info 0. GREEN is 85+, YELLOW is
+60-84, and RED is below 60. For example, two high, one medium, and one low
+finding yield 46.
+
+This score is a heuristic, not a calibrated probability or compliance measure.
+Scores are comparable only between reports made with the same version of the
+weights.
+
 ### `attest`
 
-Creates an Ed25519 signature over a SHA-256 digest of the report. If
-`AUDIT_COMMONS_ED25519_PRIVATE_KEY` contains a base64-encoded 32-byte Ed25519
-private key, that key is used; otherwise an ephemeral key is generated. The
-ephemeral public key is embedded so the signature can be checked, but it does
-not identify a trusted organization. Verify the signer's public key through a
-separate trusted channel before relying on identity.
+Creates an Ed25519 signature over a SHA-256 digest of the report. This provides
+integrity evidence that the signed report has not changed since signing. It does
+not establish who signed it: the embedded public key alone does not identify a
+trusted person or organization. Trust requires validating the public key through
+a separate channel. By default, each invocation generates an ephemeral key;
+`AUDIT_COMMONS_ED25519_PRIVATE_KEY` can instead provide a base64-encoded
+32-byte Ed25519 private key.
+
+An attestation says "this scan produced this report", not "this system is
+secure". It does not establish audit quality, authorization to scan, scan
+coverage, or compliance with a standard.
 
 The Python API `audit_commons.core.attestation.verify_attestation` checks the
 signature and report digest. The paired files
@@ -113,6 +129,9 @@ scorecard is an initial review, not evidence that an agent is safe.
 
 `watch --init` creates a JSON snapshot. Later runs compare the certificate
 fingerprint, selected response headers, and a hash of a bounded root response.
+Query strings remain part of the HTTP requests, but are omitted from the stored
+and displayed target to avoid persisting or printing token-like values; the
+scheme, host, and path still identify the endpoint.
 For an explicitly local `/agent` URL, the snapshot also records a hash of the
 fictional safety-prompt responses. Ports are checked only for loopback
 targets, against a short fixed list. Remote hosts are never port-scanned.

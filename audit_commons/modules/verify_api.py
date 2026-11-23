@@ -5,16 +5,20 @@ from __future__ import annotations
 import base64
 import binascii
 import json
+import secrets
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
 import httpx
 
 from audit_commons.core.baseline import normalize_target
+from audit_commons.core.report import SEVERITY_RANK
 
 PLAYBOOK_HEADERS = "playbooks/02-api-headers-and-cors.md"
+PLAYBOOK_EXPOSED_FILES = "playbooks/05-exposed-files-and-secrets.md"
 JWT_PLAYBOOK = "playbooks/01-keycloak-jwt-hardening.md"
 EXPOSURE_PATHS = (".env", "actuator", "docs")
+SEVERITY_BY_RANK = {rank: severity for severity, rank in SEVERITY_RANK.items()}
 
 
 def _finding(
@@ -28,6 +32,11 @@ def _finding(
         "playbook": playbook,
         "source": "api",
     }
+
+
+def _downgrade_severity(severity: str) -> str:
+    rank = SEVERITY_RANK.get(severity.lower(), SEVERITY_RANK["info"])
+    return SEVERITY_BY_RANK[min(rank + 1, SEVERITY_RANK["info"])]
 
 
 def inspect_jwt(token: str) -> list[dict[str, Any]]:
@@ -156,25 +165,41 @@ def verify_api(
                         PLAYBOOK_HEADERS,
                     )
                 )
+        path_responses = []
         for path in EXPOSURE_PATHS:
             target = urljoin(base_url.rstrip("/") + "/", path)
             with client.stream("GET", target) as response:
-                if 200 <= response.status_code < 300:
-                    findings.append(
-                        _finding(
-                            "high" if path == ".env" else "medium",
-                            f"Sensitive or administrative path is reachable: /{path}",
-                            (
-                                f"A GET request returned HTTP {response.status_code}; "
-                                "the response body was discarded."
-                            ),
-                            (
-                                "Confirm the route is intended to be public; remove it or "
-                                "add access controls if not."
-                            ),
-                            PLAYBOOK_HEADERS,
-                        )
+                path_responses.append((path, response.status_code))
+        random_path = f"/audit-commons-{secrets.token_hex(8)}"
+        random_target = urljoin(base_url.rstrip("/") + "/", random_path.lstrip("/"))
+        with client.stream("GET", random_target) as response:
+            catch_all = 200 <= response.status_code < 300
+
+        for path, status_code in path_responses:
+            if 200 <= status_code < 300:
+                severity = "high" if path == ".env" else "medium"
+                message = (
+                    f"A GET request returned HTTP {status_code}; "
+                    "successful status; content not inspected."
+                )
+                if catch_all:
+                    severity = _downgrade_severity(severity)
+                    message += (
+                        " The app appears to return 200 for any path; this is a likely "
+                        "catch-all response, not confirmed."
                     )
+                findings.append(
+                    _finding(
+                        severity,
+                        f"Sensitive or administrative path is reachable: /{path}",
+                        message,
+                        (
+                            "Confirm the route is intended to be public; remove it or "
+                            "add access controls if not."
+                        ),
+                        PLAYBOOK_EXPOSED_FILES,
+                    )
+                )
     if jwt_token:
         findings.extend(inspect_jwt(jwt_token))
     return findings

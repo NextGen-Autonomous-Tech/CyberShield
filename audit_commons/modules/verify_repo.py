@@ -7,9 +7,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from audit_commons.modules.verify_api import PLAYBOOK_HEADERS
+from audit_commons.modules.verify_api import PLAYBOOK_EXPOSED_FILES, PLAYBOOK_HEADERS
 
-PLAYBOOK_JWT = "playbooks/01-keycloak-jwt-hardening.md"
 ACTION_PATTERN = re.compile(r"^\s*uses:\s*([^\s#]+)", re.MULTILINE)
 SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{40}$")
 SAFE_ENV_SUFFIXES = {".example", ".sample", ".template"}
@@ -71,7 +70,7 @@ def verify_repo(repo_path: Path) -> list[dict[str, Any]]:
                         "Remove the file from version control, rotate any exposed credentials, "
                         "and use a secret manager."
                     ),
-                    PLAYBOOK_JWT,
+                    PLAYBOOK_EXPOSED_FILES,
                 )
             )
 
